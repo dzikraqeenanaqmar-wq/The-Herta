@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Herta | Genius Society #83 - Honkai: Star Rail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #07060f;
+            --bg-secondary: #121022;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff007f;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(18, 16, 34, 0.7);
+            --border-glow: rgba(0, 240, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding-top: 0px; 
+    margin: 0;        
+}
+        /* Starry Background Canvas */
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #110d2b 0%, #07060f 100%);
+        }
+
+        /* Header & Navigation */
+        header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(7, 6, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+        .logo {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+   
+}
+
+        .logo i {
+            -webkit-text-fill-color: var(--accent-cyan);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav button:hover, nav button.active {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(157, 78, 221, 0.25));
+            color: var(--accent-cyan);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        /* Main Container */
+        .container {
+    max-width: 1200px;
+    margin: 10px auto !important;
+    padding: 0 20px;
+    min-height: auto;
+}
+
+        .tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out forwards;
+    padding-top: 10px !important;
+    margin-top: 0 !important;
+}
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styling */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title span {
+            color: var(--accent-cyan);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Profile Specific */
+        .profile-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(157, 78, 221, 0.2);
+            color: var(--accent-cyan);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid var(--border-glow);
+            width: max-content;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .quote-box {
+            border-left: 4px solid var(--accent-cyan);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-muted);
+            background: rgba(0, 240, 255, 0.03);
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Stats List */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-top: 5px;
+        }
+
+        /* Character Visual Box */
+        .visual-box {
+            position: relative;
+            height: 450px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(0, 240, 255, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border-glow);
+        }
+
+        .visual-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .visual-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(7, 6, 15, 0.9), transparent);
+            text-align: center;
+        }
+
+        /* Timeline / Origin */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--accent-purple);
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        /* Cards inner details */
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+
+        .card-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(7, 6, 15, 0.9);
+            border-top: 1px solid rgba(157, 78, 221, 0.2);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Partikel Bintang -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Header Navigasi -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-atom"></i> THE HERTA - HONKAI: STAR RAIL
+        </div>
+        <nav>
+            <ul>
+                <li><button class="tab-btn active" onclick="switchTab('profil')"><i class="fa-solid fa-user"></i> Profil</button></li>
+                <li><button class="tab-btn" onclick="switchTab('asalusul')"><i class="fa-solid fa-book-open"></i> Asal-Usul</button></li>
+                <li><button class="tab-btn" onclick="switchTab('kepribadian')"><i class="fa-solid fa-brain"></i> Kepribadian</button></li>
+                <li><button class="tab-btn" onclick="switchTab('relasi')"><i class="fa-solid fa-users"></i> Relasi</button></li>
+                <li><button class="tab-btn" onclick="switchTab('projek')"><i class="fa-solid fa-flask"></i> Projek</button></li>
+                <li><button class="tab-btn" onclick="switchTab('stasiun')"><i class="fa-solid fa-space-shuttle"></i> Stasiun & Pesawat</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <div class="container" style="margin-top: 20px;">
+
+        <!-- 1. TAB PROFIL -->
+        <section id="profil" class="tab-content active">
+            <div class="grid-2">
+                <div class="profile-hero">
+                    <span class="badge">Genius Society #83</span>
+                    <h1 class="section-title"><span>The Herta</span></h1>
+                    <p class="section-subtitle">Pemilik sebenarnya dari Stasiun Luar Angkasa Herta dan salah satu pikiran paling cemerlang di alam semesta.</p>
+                    
+                    <div class="quote-box">
+                        "Kurasa hidup ini terlalu singkat untuk membuang waktu pada hal-hal yang tidak menarik. Jika bosan, tinggal tinggalkan."
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Organisasi</div>
+                            <div class="stat-value">Genius Society</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Anggota Ke</div>
+                            <div class="stat-value">#83</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Afiliasi Utama</div>
+                            <div class="stat-value">Stasiun Luar Angkasa Herta</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avatar Fisik</div>
+                            <div class="stat-value">Boneka Kendali Jarak Jauh</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-box">
+                    <img src="herta3.jpg" alt="The Herta Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TAB ASAL-USUL -->
+        <section id="asalusul" class="tab-content">
+            <h2 class="section-title">Asal-<span>Usul</span></h2>
+            <p class="section-subtitle">Bagaimana seorang anak jenius dari Blue star tumbuh menjadi salah satu ikon Genius Society.</p>
+
+            <div class="grid-2" style="align-items: start;">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-dna"></i></div>
+                    <h3 class="card-heading">Kecerdasan Luar Biasa Sejak Dini</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Herta lahir di dunia bernama Blue. Sejak usia anak-anak, ia sudah menunjukkan tingkat intelek yang jauh melampaui orang dewasa seusianya. Hal ini menarik perhatian <b>Nous (The Erudition)</b>, Aeon yang melacak segala misteri alam semesta, menjadikannya anggota resmi <b>Genius Society ke-83</b>.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <h3 class="card-heading">Ketertarikan pada Kebosanan</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Bagi Herta, mayoritas teka-teki di alam semesta sangatlah mudah dipecahkan sehingga membosankan. Ia mendedikasikan hidupnya hanya untuk hal-hal yang benar-benar misterius dan menantang. Ketika sebuah proyek atau penelitian mulai terasa mudah atau membosankan, ia tidak ragu untuk meninggalkannya begitu saja kepada para bawahan atau peneliti stasiun.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;" class="glass-card">
+                <h3 class="card-heading"><i class="fa-solid fa-timeline"></i> Garis Waktu & Rekam Jejak Singkat</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Masa Kecil di Blue</div>
+                        <p style="color: var(--text-muted);">Memecahkan berbagai teori sains tingkat lanjut yang membingungkan para profesor universitas lokal.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Bergabung dengan Genius Society</div>
+                        <p style="color: var(--text-muted);">Mendapatkan pengakuan langsung dari Aeon Erudition dan menyandang nomor keanggotaan #83.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Pembangunan Stasiun Luar Angkasa</div>
+                        <p style="color: var(--text-muted);">Mendirikan fasilitas penelitian raksasa untuk menampung berbagai artefak langka dan eksperimen kosmik.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TAB KEPRIBADIAN -->
+        <section id="kepribadian" class="tab-content">
+            <h2 class="section-title">Sifat & <span>Kepribadian</span></h2>
+            <p class="section-subtitle">Eksentrik, blak-blakan, dan tidak peduli dengan validasi sosial.</p>
+
+            <div class="grid-3">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-face-rolling-eyes"></i></div>
+                    <h3 class="card-heading">Mudah Bosan</h3>
+                    <p style="color: var(--text-muted);">
+                        Kebosanan adalah musuh utama Herta. Segala hal di dunia ini sering kali ia anggap "membosankan" jika tidak memberikan tantangan intelektual yang substansial.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="card-heading">Pragmatis & Terus terang</h3>
+                    <p style="color: var(--text-muted);">
+                        Ia tidak suka basa-basi sosial atau tata krama formal yang membuang waktu. Ucapannya sering kali tajam, apa adanya, namun selalu didasarkan pada logika yang akurat.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="card-heading">Narsisme yang Rasional</h3>
+                    <p style="color: var(--text-muted);">
+                        Herta secara terbuka mengakui kecantikannya dan kejeniusannya. Saat mendesain boneka kendalinya, ia sengaja membuatnya terlihat 25% lebih menawan dari wujud aslinya (walaupun wujud aslinya jarang terlihat publik).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAB RELASI -->
+        <section id="relasi" class="tab-content">
+            <h2 class="section-title">Karakter yang <span>Dekat</span></h2>
+            <p class="section-subtitle">Orang-orang di sekitar Herta, baik rekan peneliti maupun kolega di Genius Society.</p>
+
+            <div class="grid-3">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <h3 class="card-heading">Asta</h3>
+                    <p style="color: var(--text-muted);">
+                        Peneliti Utama sekaligus pengurus operasional harian Stasiun Luar Angkasa Herta. Meskipun Herta sering melepas tanggung jawab manajerial padanya, Herta sangat mempercayai kemampuan finansial dan kepemimpinan Asta.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-vial"></i></div>
+                    <h3 class="card-heading">Arlan</h3>
+                    <p style="color: var(--text-muted);">
+                        Kepala Departemen Keamanan Stasiun Luar Angkasa yang sangat setia. Herta menghargai dedikasi Arlan dalam menjaga keamanan fasilitas meskipun terkadang menganggap Arlan terlalu keras pada dirinya sendiri.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3 class="card-heading">Screwllum (Genius #76)</h3>
+                    <p style="color: var(--text-muted);">
+                        Rekan sesama anggota Genius Society berbentuk mekanik/robot cerdas dari planet Screwllum. Mereka sering berkolaborasi dalam proyek-proyek besar dan memegang hubungan profesional yang saling menghormati.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TAB PROJEK -->
+        <section id="projek" class="tab-content">
+            <h2 class="section-title">Projek & <span>Eksperimen</span></h2>
+            <p class="section-subtitle">Inovasi ilmiah berskala kosmik yang diciptakan oleh Herta.</p>
+
+            <div class="grid-2">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-dice"></i></div>
+                    <h3 class="card-heading">Simulated Universe (Simulasi Alam Semesta)</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Projek terbesar yang dikembangkan bersama Ruan Mei, Screwllum, dan Stephen Lloyd. Ini adalah ruang simulasi digital supercanggih untuk memodelkan Aeon dan sifat-sifat eksistensi kosmik guna memahami rahasia terdalam alam semesta.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3 class="card-heading">Jaringan Boneka Kendali Jarak Jauh</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Karena Herta jarang mau repot-repot hadir secara fisik di stasiun luar angkasa, ia menciptakan puluhan boneka identik yang dikendalikan dari jarak jauh untuk berinteraksi dengan staf, melakukan eksperimen, dan bertarung.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TAB STASIUN & PESAWAT -->
+        <section id="stasiun" class="tab-content">
+            <h2 class="section-title">Stasiun & <span>Pesawat Pribadi</span></h2>
+            <p class="section-subtitle">Fasilitas kosmik megah tempat Herta menyimpan koleksi anehnya.</p>
+
+            <div class="grid-2">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-space-shuttle"></i></div>
+                    <h3 class="card-heading">Stasiun Luar Angkasa Herta</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Stasiun luar angkasa raksasa yang mengorbit di atas planet Jarilo-VI / kosmos terdekat. Berisi berbagai departemen riset (Penyimpanan, Master Control Zone, Supply Zone) dan menampung benda-benda Kurios berbahaya dari seluruh penjuru galaksi.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-jet-fighter"></i></div>
+                    <h3 class="card-heading">Pesawat Pribadi & Moda Transportasi</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Sebagai anggota elit Genius Society, Herta memiliki akses ke teknologi navigasi tingkat tinggi dan pesawat pribadi berkecepatan Warp canggih yang memungkinkannya berpindah antar sistem bintang sesuka hati tanpa hambatan birokrasi galaksi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 The Herta Archival Project | Honkai: Star Rail Fanpage.</p>
+    </footer>
+
+    <!-- JavaScript untuk Navigasi Tab & Animasi Bintang -->
+    <script>
+        // Fungsi untuk Berpindah Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Nonaktifkan semua tombol navigasi
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Aktifkan tab yang dipilih
+            document.getElementById(tabId).classList.add('active');
+
+            // Aktifkan tombol yang sesuai
+            event.currentTarget.classList.add('active');
+            
+            // Scroll ke atas sedikit agar nyaman dibaca
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Efek Canvas Bintang di Background
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let stars = [];
+        const numStars = 120;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02 + 0.005
+            });
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ffffff';
+            stars.forEach(star => {
+                ctx.globalAlpha = star.alpha;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Animasi kelap-kelip
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.2) {
+                    star.speed = -star.speed;
+                }
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+
+        animateStars();
+    </script>
+</body>
+</html>
